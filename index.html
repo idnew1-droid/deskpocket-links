@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>책상과 주머니 — 스펙 대조 가젯 큐레이션</title>
+<meta name="description" content="사기 전에, 스펙부터 대조합니다. 책상 가젯·EDC 큐레이션 '책상과 주머니'의 상품 링크 모음입니다.">
+<style>
+  :root{
+    --navy:#16283f;
+    --navy-dark:#0e1c2e;
+    --orange:#ff7a1a;
+    --orange-dark:#e5660a;
+    --bg:#f4f6f9;
+    --card:#ffffff;
+    --text:#1c2733;
+    --sub:#66788c;
+    --line:#e3e9f0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+
+  header{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-dark) 100%);color:#fff;padding:34px 20px 26px;text-align:center}
+  header .logo{width:74px;height:74px;margin:0 auto 12px;display:block}
+  header h1{font-size:27px;font-weight:800;letter-spacing:-0.5px}
+  header .tagline{margin-top:6px;font-size:15px;color:#ffd9b8;font-weight:600}
+  header .desc{margin-top:8px;font-size:13px;color:#b9c8da}
+  .disclosure{max-width:720px;margin:14px auto 0;background:#fff7ef;border:1px solid #ffd9ae;color:#8a5a12;font-size:12px;border-radius:10px;padding:9px 13px;text-align:center}
+
+  .controls{position:sticky;top:0;z-index:10;background:var(--bg);padding:14px 0 10px}
+  .search{width:100%;font-size:16px;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;outline:none}
+  .search:focus{border-color:var(--orange)}
+  .tabs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
+  .tab{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--sub);font-size:14px;font-weight:600;padding:8px 15px;border-radius:999px;cursor:pointer}
+  .tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+  .count{margin-top:9px;font-size:12.5px;color:var(--sub)}
+
+  .card{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px;align-items:flex-start;scroll-margin-top:130px}
+  .card .num{flex:0 0 auto;font-size:30px;font-weight:800;color:var(--orange);line-height:1;min-width:52px}
+  .card .body{flex:1;min-width:0}
+  .card .cat{display:inline-block;font-size:11px;font-weight:700;color:var(--navy);background:#e8eef5;border-radius:6px;padding:2px 7px;margin-bottom:5px}
+  .card h2{font-size:16.5px;font-weight:700;letter-spacing:-0.3px}
+  .card .hook{margin-top:3px;font-size:13.5px;color:var(--sub)}
+  .card .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}
+  .card .price{font-size:16px;font-weight:800;color:var(--navy)}
+  .card .price small{display:block;font-size:11px;font-weight:500;color:var(--sub)}
+  .btn{flex:0 0 auto;background:var(--orange);color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:11px 16px;border-radius:11px}
+  .btn:active{background:var(--orange-dark)}
+  .card.highlight{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,122,26,.35)}
+  .empty{display:none;text-align:center;color:var(--sub);font-size:14px;padding:36px 0}
+  footer{margin-top:30px;text-align:center;font-size:12px;color:var(--sub)}
+  footer .f-disclosure{margin-top:8px;font-size:11.5px;color:#9aa9ba}
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="책상과 주머니 로고">
+    <rect x="6" y="6" width="88" height="88" rx="22" fill="#ff7a1a"/>
+    <rect x="24" y="60" width="52" height="7" rx="3.5" fill="#ffffff"/>
+    <path d="M33 60 L41 36 L46 36 L38 60 Z" fill="#ffffff"/>
+    <path d="M41 33 h14 l-2.4 7 H43.4 Z" fill="#ffffff"/>
+    <rect x="57" y="24" width="15" height="27" rx="3.5" transform="rotate(9 64 37)" fill="#16283f"/>
+  </svg>
+  <h1>책상과 주머니</h1>
+  <p class="tagline">사기 전에, 스펙부터 대조합니다 📐</p>
+  <p class="desc">책상 가젯 · EDC · 방 스마트템 큐레이션 — 영상에서 소개한 상품을 번호로 찾아보세요</p>
+</header>
+
+<div class="wrap">
+  <p class="disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 링크를 통해 구매하시면 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+  <div class="controls">
+    <input id="q" class="search" type="search" placeholder="상품명·키워드로 검색 (예: 충전기, MOFT, 500lx)" autocomplete="off">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="all">전체</button>
+      <button class="tab" data-cat="desk">데스크</button>
+      <button class="tab" data-cat="edc">EDC</button>
+      <button class="tab" data-cat="smart">방 스마트</button>
+    </div>
+    <p class="count" id="count"></p>
+  </div>
+
+  <main id="list"></main>
+  <p class="empty" id="empty">검색 결과가 없어요. 다른 키워드로 찾아보세요.</p>
+
+  <footer>
+    <p>책상과 주머니 · 스펙 대조 가젯 큐레이션</p>
+    <p class="f-disclosure">가격은 쿠팡 기준이며 변동될 수 있습니다. 구매 전 상품 페이지에서 최종 가격을 확인해 주세요.</p>
+  </footer>
+</div>
+
+<script>
+var PRODUCTS = [
+  {n:1,  cat:"desk",  name:"벤큐 스크린바 아이케어 램프", price:"149,000원", hook:"화면 반사 없이 책상만 500lx 자동조도", kw:"스크린바 모니터 조명 라이트바 벤큐", url:"https://link.coupang.com/a/ilyoGl30Ka"},
+  {n:2,  cat:"edc",   name:"앤커 MagGo Qi2 파워뱅크 A1654", price:"59,900원", hook:"Qi2 15W = 기존 맥세이프의 2배속", kw:"맥고 보조배터리 맥세이프 앤커 무선충전", url:"https://link.coupang.com/a/ilyq2n4NmS"},
+  {n:3,  cat:"desk",  name:"벨킨 11in1 멀티포트 허브 INC004bt", price:"119,000원", hook:"포트 11개, 본체 연결은 선 1개", kw:"허브 독 USB-C 벨킨 맥북", url:"https://link.coupang.com/a/ilyr7s4n36"},
+  {n:4,  cat:"edc",   name:"신지모루 슬라이드 M 버튼업 카드지갑", price:"16,150원", hook:"카드 3장 수납, 버튼 원터치 배출", kw:"카드지갑 맥세이프 신지모루 아이폰", url:"https://link.coupang.com/a/ilytshGnW8"},
+  {n:5,  cat:"desk",  name:"샤오미 미지아 전동 정밀 드라이버", price:"43,800원", hook:"비트 24종, USB-C 충전 전동", kw:"드라이버 전동 샤오미 공구", url:"https://link.coupang.com/a/ilyvntvqgK"},
+  {n:6,  cat:"smart", name:"루메나 H3 X 듀얼 무선 가습기", price:"37,900원", hook:"무선 12시간, 분무 160ml/h, 물통 700ml", kw:"가습기 무선 루메나 겨울", url:"https://link.coupang.com/a/ilyw3Aniy4"},
+  {n:7,  cat:"desk",  name:"조이트론 트라이맥스 3in1 분리형 배터리 거치대", price:"36,800원", hook:"거치대에서 분리되는 5,000mAh 배터리", kw:"트라이맥스 3in1 무선충전 거치대 조이트론 맥세이프", url:"https://link.coupang.com/a/ilAd0kYPTM"},
+  {n:8,  cat:"edc",   name:"삼성 스마트태그2 EI-T5600", price:"24,260원~", hook:"배터리 최대 700일(절전모드), IP67 · 갤럭시 전용", kw:"태그 위치추적 분실방지 삼성 갤럭시", url:"https://link.coupang.com/a/ilyB3IeRga"},
+  {n:9,  cat:"desk",  name:"앤커 737 GaNPrime 120W 충전기", price:"11~13만원대", hook:"3기기 동시 120W, 무게는 192g", kw:"충전기 GaN 앤커 고속충전 노트북", url:"https://link.coupang.com/a/ilyDIz6PJI"},
+  {n:10, cat:"smart", name:"Tapo P110M 스마트 플러그 (1개)", price:"13,900원", hook:"전력 실시간 측정, 최대 3,680W까지", kw:"플러그 스마트플러그 전력측정 전기요금 타포", url:"https://link.coupang.com/a/ilAg6X6sQm"},
+  {n:11, cat:"edc",   name:"MOFT 스냅온 지갑 거치대 4세대 (아이폰용·흰색)", price:"36,900원", hook:"카드 2장 수납 + 3단 각도 거치", kw:"모프트 MOFT 맥세이프 거치대 지갑 아이폰", url:"https://link.coupang.com/a/ilyHUEVXMG"},
+  {n:12, cat:"desk",  name:"8BitDo Ultimate 2 컨트롤러 (국내정발)", price:"57,900원", hook:"쏠림 없는 TMR 스틱, 충전독 포함", kw:"패드 게임패드 컨트롤러 8BitDo 얼티밋", url:"https://link.coupang.com/a/ilAlbGbVts"},
+  {n:13, cat:"smart", name:"스위치봇 허브2", price:"89,800원", hook:"적외선 가전 통합 + 온습도 센서 내장", kw:"스위치봇 허브 스마트홈 리모컨", url:"https://link.coupang.com/a/ilyKAAnOj6"},
+  {n:14, cat:"desk",  name:"카멜마운트 CA1 싱글 모니터암", price:"26,970원", hook:"2.7만원, 하중 6.5kg · 32인치까지", kw:"모니터암 카멜 책상정리", url:"https://link.coupang.com/a/ilyMyJxhme"},
+  {n:15, cat:"edc",   name:"벨킨 Qi2 폴더블 3in1 충전기 WIZ029 (화이트)", price:"96,000원", hook:"접이식 15W × 3기기 (폰·워치·버즈)", kw:"폴더블 여행 충전기 벨킨 3in1 맥세이프", url:"https://link.coupang.com/a/ilyQeVI0QK"},
+  {n:16, cat:"desk",  name:"앤커 랩탑 파워뱅크 A1695", price:"99,900원", hook:"25,000mAh · 165W · 케이블 2개 내장", kw:"파워뱅크 보조배터리 노트북 앤커 대용량", url:"https://link.coupang.com/a/ilyRygzRLg"},
+  {n:17, cat:"edc",   name:"알로코리아 손난로 보조배터리 WM800", price:"2만원대", hook:"8,000mAh + 양면 발열, 겨울 계절템", kw:"손난로 보조배터리 겨울 알로코리아", url:"https://link.coupang.com/a/ilySFr7z65"},
+  {n:18, cat:"desk",  name:"벨킨 부스트차지 프로 140W 케이블 1.5m", price:"32,900원", hook:"140W 고속충전 + 브레이디드 내구", kw:"케이블 140W 벨킨 고속충전 C타입", url:"https://link.coupang.com/a/ilyUcCTnno"},
+  {n:19, cat:"smart", name:"XREAL Air 2 AR 글래스", price:"617,000원", hook:"130인치 가상화면, 무게는 72g", kw:"에어 AR글래스 엑스리얼 스마트안경", url:"https://link.coupang.com/a/ilyVCWnbaK"},
+  {n:20, cat:"desk",  name:"UGREEN 넥소드 로봇 GaN 65W 충전기", price:"쿠팡에서 확인", hook:"표정 디스플레이 + 65W 3포트", kw:"로봇 충전기 유그린 GaN 넥소드", url:"https://link.coupang.com/a/ilyWEK60wS"}
+];
+var CAT_LABEL = {desk:"데스크", edc:"EDC", smart:"방 스마트"};
+
+var listEl = document.getElementById('list');
+var countEl = document.getElementById('count');
+var emptyEl = document.getElementById('empty');
+var currentCat = 'all';
+
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+function render(){
+  var q = document.getElementById('q').value.trim().toLowerCase();
+  var shown = 0;
+  listEl.innerHTML = '';
+  PRODUCTS.forEach(function(p){
+    if (currentCat !== 'all' && p.cat !== currentCat) return;
+    var hay = (pad(p.n) + ' ' + p.n + ' ' + p.name + ' ' + p.hook + ' ' + p.kw + ' ' + CAT_LABEL[p.cat]).toLowerCase();
+    if (q && hay.indexOf(q) === -1) return;
+    shown++;
+    var card = document.createElement('article');
+    card.className = 'card';
+    card.id = 'p' + pad(p.n);
+    card.setAttribute('data-n', p.n);
+    card.innerHTML =
+      '<div class="num">' + pad(p.n) + '</div>' +
+      '<div class="body">' +
+        '<span class="cat">' + CAT_LABEL[p.cat] + '</span>' +
+        '<h2>' + p.name + '</h2>' +
+        '<p class="hook">' + p.hook + '</p>' +
+        '<div class="meta">' +
+          '<span class="price">' + p.price + '<small>쿠팡 기준 · 변동 가능</small></span>' +
+          '<a class="btn" href="' + p.url + '" target="_blank" rel="noopener sponsored">쿠팡에서 보기</a>' +
+        '</div>' +
+      '</div>';
+    listEl.appendChild(card);
+  });
+  countEl.textContent = '총 ' + shown + '개 상품';
+  emptyEl.style.display = shown ? 'none' : 'block';
+}
+
+document.getElementById('q').addEventListener('input', render);
+document.getElementById('tabs').addEventListener('click', function(e){
+  var btn = e.target.closest('.tab');
+  if (!btn) return;
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+  btn.classList.add('active');
+  currentCat = btn.getAttribute('data-cat');
+  render();
+});
+
+render();
+
+/* 딥링크: ?n=07 → 해당 카드로 스크롤 + 하이라이트 */
+(function(){
+  var m = /[?&]n=(\d{1,3})/.exec(location.search);
+  if (!m) return;
+  var num = parseInt(m[1], 10);
+  var el = document.getElementById('p' + pad(num));
+  if (el){
+    el.classList.add('highlight');
+    setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'center'}); }, 60);
+  }
+})();
+</script>
+</body>
+</html>
