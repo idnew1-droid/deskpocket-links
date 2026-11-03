@@ -6,90 +6,187 @@
 <title>책상과 주머니 — 스펙 대조 가젯 큐레이션</title>
 <meta name="description" content="사기 전에, 스펙부터 대조합니다. 책상 가젯·EDC 큐레이션 '책상과 주머니'의 상품 링크 모음입니다.">
 <style>
+  @font-face{font-family:'Barlow Condensed';src:url('fonts/BarlowCondensed-700.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'Barlow Condensed';src:url('fonts/BarlowCondensed-600.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Barlow';src:url('fonts/Barlow-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Barlow';src:url('fonts/Barlow-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'Barlow';src:url('fonts/Barlow-600.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Barlow';src:url('fonts/Barlow-700.woff2') format('woff2');font-weight:700;font-display:swap}
+
   :root{
-    --navy:#16283f;
-    --navy-dark:#0e1c2e;
-    --orange:#ff7a1a;
-    --orange-dark:#e5660a;
-    --bg:#f4f6f9;
-    --card:#ffffff;
-    --text:#1c2733;
-    --sub:#66788c;
-    --line:#e3e9f0;
+    --bg:#e8e4db;          /* stone paper ground */
+    --paper:#fbfaf6;       /* the sheet */
+    --ink:#16283f;         /* brand deep navy */
+    --ink-deep:#0d1a2a;
+    --muted:#5d6d7e;
+    --accent:#ff7a1a;      /* brand warm orange — action only */
+    --accent-deep:#e5660a;
+    --tone:#ded9cd;        /* one tone step from ground */
+    --disp:'Barlow Condensed','Pretendard',-apple-system,'Malgun Gothic',sans-serif;
+    --text:'Barlow','Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
-  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--text);background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+  ::selection{background:var(--accent);color:#fff}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
-  header{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-dark) 100%);color:#fff;padding:34px 20px 26px;text-align:center}
-  header .logo{width:74px;height:74px;margin:0 auto 12px;display:block}
-  header h1{font-size:27px;font-weight:800;letter-spacing:-0.5px}
-  header .tagline{margin-top:6px;font-size:15px;color:#ffd9b8;font-weight:600}
-  header .desc{margin-top:8px;font-size:13px;color:#b9c8da}
-  .disclosure{max-width:720px;margin:14px auto 0;background:#fff7ef;border:1px solid #ffd9ae;color:#8a5a12;font-size:12px;border-radius:10px;padding:9px 13px;text-align:center}
+  /* ---------- header : the spec-sheet cover ---------- */
+  header{background:var(--ink);color:var(--paper)}
+  .ruler{height:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='26' viewBox='0 0 100 26'%3E%3Cg fill='%23fbfaf6'%3E%3Crect x='0' y='0' width='2' height='26'/%3E%3Crect x='10' y='0' width='1' height='12'/%3E%3Crect x='20' y='0' width='1' height='12'/%3E%3Crect x='30' y='0' width='1' height='12'/%3E%3Crect x='40' y='0' width='1' height='12'/%3E%3Crect x='50' y='0' width='2' height='19'/%3E%3Crect x='60' y='0' width='1' height='12'/%3E%3Crect x='70' y='0' width='1' height='12'/%3E%3Crect x='80' y='0' width='1' height='12'/%3E%3Crect x='90' y='0' width='1' height='12'/%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat-x;background-size:100px 26px;opacity:.9}
+  .cover{max-width:1240px;margin:0 auto;padding:40px 20px 44px;display:grid;grid-template-columns:1fr;gap:28px}
+  .brandrow{display:flex;align-items:center;gap:14px}
+  .brandrow .logo{width:52px;height:52px;flex:0 0 auto}
+  .brandrow .en{font-family:var(--disp);font-weight:600;font-size:19px;letter-spacing:.14em;color:#ffd9b8}
+  h1{font-size:clamp(46px,9vw,84px);font-weight:800;letter-spacing:-0.03em;line-height:1.04;margin-top:16px}
+  .tagline{margin-top:14px;font-size:clamp(17px,2.6vw,21px);font-weight:600;color:#fff}
+  .tagline .accent{color:var(--accent)}
+  .cover .desc{margin-top:10px;font-size:15.5px;color:#b9c8da;max-width:46ch}
+  .covermeta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;font-size:14px;color:#b9c8da}
+  .covermeta b{font-family:var(--disp);font-size:19px;color:#fff;letter-spacing:.04em;margin-right:6px}
+  .plate{display:none}
+  .plate figure{background:var(--paper);padding:10px 10px 12px}
+  .plate img{display:block;width:100%;aspect-ratio:4/3.1;object-fit:contain;background:#fff}
+  .plate figcaption{display:flex;justify-content:space-between;align-items:baseline;padding-top:9px;color:var(--ink)}
+  .plate figcaption .no{font-family:var(--disp);font-weight:700;font-size:21px}
+  .plate figcaption .nm{font-size:13.5px;font-weight:600;color:var(--muted)}
+  @media(min-width:900px){
+    .cover{grid-template-columns:1.15fr .85fr;align-items:center;padding:56px 32px 60px}
+    .plate{display:block}
+  }
 
-  .controls{position:sticky;top:0;z-index:10;background:var(--bg);padding:14px 0 10px}
-  .search{width:100%;font-size:16px;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;outline:none}
-  .search:focus{border-color:var(--orange)}
-  .tabs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
-  .tab{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--sub);font-size:14px;font-weight:600;padding:8px 15px;border-radius:999px;cursor:pointer}
-  .tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
-  .count{margin-top:9px;font-size:12.5px;color:var(--sub)}
+  .disclosure{max-width:1240px;margin:0 auto;padding:14px 20px 0}
+  .disclosure p{background:var(--paper);border-left:6px solid var(--accent);padding:10px 14px;font-size:13px;color:var(--muted)}
+  @media(min-width:900px){.disclosure{padding:18px 32px 0}}
 
-  .card{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px;align-items:flex-start;scroll-margin-top:130px}
-  .card .num{flex:0 0 auto;font-size:30px;font-weight:800;color:var(--orange);line-height:1;min-width:52px}
-  .card .body{flex:1;min-width:0}
-  .card .cat{display:inline-block;font-size:11px;font-weight:700;color:var(--navy);background:#e8eef5;border-radius:6px;padding:2px 7px;margin-bottom:5px}
-  .card h2{font-size:16.5px;font-weight:700;letter-spacing:-0.3px}
-  .card .hook{margin-top:3px;font-size:13.5px;color:var(--sub)}
-  .card .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}
-  .card .price{font-size:16px;font-weight:800;color:var(--navy)}
-  .card .price small{display:block;font-size:11px;font-weight:500;color:var(--sub)}
-  .btn{flex:0 0 auto;background:var(--orange);color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:11px 16px;border-radius:11px}
-  .btn:active{background:var(--orange-dark)}
-  .card.highlight{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,122,26,.35)}
-  .empty{display:none;text-align:center;color:var(--sub);font-size:14px;padding:36px 0}
-  footer{margin-top:30px;text-align:center;font-size:12px;color:var(--sub)}
-  footer .f-disclosure{margin-top:8px;font-size:11.5px;color:#9aa9ba}
+  /* ---------- controls ---------- */
+  .controls{position:sticky;top:0;z-index:20;background:var(--bg);padding:16px 0 12px}
+  .controls-in{max-width:1240px;margin:0 auto;padding:0 20px}
+  @media(min-width:900px){.controls-in{padding:0 32px}}
+  .search{width:100%;font-family:var(--text);font-size:16.5px;padding:14px 16px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);outline:none;border-radius:0;-webkit-appearance:none;appearance:none}
+  .search::placeholder{color:var(--muted)}
+  .search:focus{border-color:var(--accent)}
+  .tabs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--text);font-size:14.5px;font-weight:600;padding:8px 16px;cursor:pointer;border-radius:0}
+  .tab .cnt{font-family:var(--disp);font-weight:600;margin-left:5px;opacity:.65}
+  .tab.active{background:var(--ink);color:var(--paper)}
+  .count{margin-top:10px;font-size:13.5px;color:var(--muted)}
+  .count b{font-family:var(--disp);font-size:16px;color:var(--ink)}
+
+  /* ---------- list heading ---------- */
+  main{max-width:1240px;margin:0 auto;padding:8px 20px 30px}
+  @media(min-width:900px){main{padding:8px 32px 40px}}
+  .listhead{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:22px 0 18px}
+  .listhead .giant{font-size:clamp(58px,11vw,118px);font-weight:800;letter-spacing:-0.03em;line-height:.95}
+  .listhead .giant .en{font-family:var(--disp);font-weight:700;letter-spacing:0;color:var(--accent);font-size:.52em;vertical-align:.38em;margin-left:10px}
+  .listhead p{font-size:14.5px;color:var(--muted);max-width:26ch;text-align:right;padding-bottom:8px}
+  @media(max-width:640px){.listhead p{display:none}}
+
+  /* ---------- spec-sheet cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+  @media(min-width:1080px){.grid{grid-template-columns:repeat(4,1fr);gap:18px}}
+  .card{background:var(--paper);display:flex;flex-direction:column;scroll-margin-top:150px;opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+  .card.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.card{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+  .card .ph{position:relative;background:#fff}
+  .card .ph img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain}
+  .card .num{position:absolute;top:0;left:0;background:var(--ink);color:#fff;font-family:var(--disp);font-weight:700;font-size:24px;line-height:1;padding:7px 11px 5px;letter-spacing:.03em}
+  .card .body{padding:13px 14px 14px;display:flex;flex-direction:column;flex:1}
+  .card .cat{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+  .card .cat .en{font-family:var(--disp);font-weight:600;letter-spacing:.14em}
+  .card h2{font-size:16px;font-weight:700;letter-spacing:-0.02em;line-height:1.32;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .hook{margin-top:5px;font-size:13.5px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .spec{margin-top:auto;padding-top:12px}
+  .card .price{font-family:var(--disp);font-weight:700;font-size:clamp(22px,6vw,27px);color:var(--ink);line-height:1.05;display:block;word-break:keep-all}
+  .card .price small{display:block;font-family:var(--text);font-size:11.5px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:3px}
+  .btn{display:block;margin-top:10px;background:var(--accent);color:#fff;text-decoration:none;text-align:center;font-size:15px;font-weight:700;padding:12px 10px;transition:background .15s ease}
+  .btn:hover,.btn:active{background:var(--accent-deep)}
+  .card.highlight{outline:4px solid var(--accent);outline-offset:-4px}
+  .empty{display:none;text-align:center;color:var(--muted);font-size:15px;padding:44px 0}
+
+  /* ---------- footer : back of the sheet ---------- */
+  footer{background:var(--ink-deep);color:var(--paper);margin-top:26px}
+  .foot-in{max-width:1240px;margin:0 auto;padding:38px 20px 42px}
+  @media(min-width:900px){.foot-in{padding:48px 32px 52px}}
+  footer .fname{font-family:var(--disp);font-weight:700;font-size:clamp(40px,8vw,72px);letter-spacing:.01em;line-height:1;color:var(--paper)}
+  footer .fname span{color:var(--accent)}
+  footer p{margin-top:14px;font-size:13.5px;color:#93a7bd;max-width:62ch}
+  footer .rule{height:8px;background:var(--accent);margin-bottom:30px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
 
 <header>
-  <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="책상과 주머니 로고">
-    <rect x="6" y="6" width="88" height="88" rx="22" fill="#ff7a1a"/>
-    <rect x="24" y="60" width="52" height="7" rx="3.5" fill="#ffffff"/>
-    <path d="M33 60 L41 36 L46 36 L38 60 Z" fill="#ffffff"/>
-    <path d="M41 33 h14 l-2.4 7 H43.4 Z" fill="#ffffff"/>
-    <rect x="57" y="24" width="15" height="27" rx="3.5" transform="rotate(9 64 37)" fill="#16283f"/>
-  </svg>
-  <h1>책상과 주머니</h1>
-  <p class="tagline">사기 전에, 스펙부터 대조합니다 📐</p>
-  <p class="desc">책상 가젯 · EDC · 방 스마트템 큐레이션 — 영상에서 소개한 상품을 번호로 찾아보세요</p>
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="cover">
+    <div>
+      <div class="brandrow">
+        <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="책상과 주머니 로고">
+          <rect x="6" y="6" width="88" height="88" rx="22" fill="#ff7a1a"/>
+          <rect x="24" y="60" width="52" height="7" rx="3.5" fill="#ffffff"/>
+          <path d="M33 60 L41 36 L46 36 L38 60 Z" fill="#ffffff"/>
+          <path d="M41 33 h14 l-2.4 7 H43.4 Z" fill="#ffffff"/>
+          <rect x="57" y="24" width="15" height="27" rx="3.5" transform="rotate(9 64 37)" fill="#16283f"/>
+        </svg>
+        <span class="en">DESK &amp; POCKET — SPEC SHEET</span>
+      </div>
+      <h1>책상과 주머니</h1>
+      <p class="tagline">사기 전에, <span class="accent">스펙부터 대조</span>합니다 📐</p>
+      <p class="desc">영상에서 소개한 가젯을 번호 그대로 한 장의 스펙 시트로 정리했습니다. 번호나 상품명으로 검색하면 바로 찾을 수 있어요.</p>
+      <div class="covermeta">
+        <span><b>20</b>파일럿 전 제품</span>
+        <span><b>3</b>데스크 · EDC · 방 스마트</span>
+        <span><b>NO.</b>영상 번호 = 시트 번호</span>
+      </div>
+    </div>
+    <div class="plate">
+      <figure>
+        <img src="images/01.jpg" alt="벤큐 스크린바 아이케어 램프" width="800" height="706">
+        <figcaption><span class="no">NO.01</span><span class="nm">벤큐 스크린바 아이케어 램프</span></figcaption>
+      </figure>
+    </div>
+  </div>
 </header>
 
-<div class="wrap">
-  <p class="disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 링크를 통해 구매하시면 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<div class="disclosure">
+  <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 링크를 통해 구매하시면 이에 따른 일정액의 수수료를 제공받습니다.</p>
+</div>
 
-  <div class="controls">
-    <input id="q" class="search" type="search" placeholder="상품명·키워드로 검색 (예: 충전기, MOFT, 500lx)" autocomplete="off">
-    <div class="tabs" id="tabs">
-      <button class="tab active" data-cat="all">전체</button>
-      <button class="tab" data-cat="desk">데스크</button>
-      <button class="tab" data-cat="edc">EDC</button>
-      <button class="tab" data-cat="smart">방 스마트</button>
+<div class="controls">
+  <div class="controls-in">
+    <label class="sr-only" for="q">상품 검색</label>
+    <input id="q" class="search" type="search" placeholder="번호·상품명·스펙으로 검색 (예: 07, MOFT, 500lx)" autocomplete="off">
+    <div class="tabs" id="tabs" role="group" aria-label="카테고리">
+      <button class="tab active" data-cat="all">전체<span class="cnt">20</span></button>
+      <button class="tab" data-cat="desk">데스크<span class="cnt">10</span></button>
+      <button class="tab" data-cat="edc">EDC<span class="cnt">6</span></button>
+      <button class="tab" data-cat="smart">방 스마트<span class="cnt">4</span></button>
     </div>
     <p class="count" id="count"></p>
   </div>
-
-  <main id="list"></main>
-  <p class="empty" id="empty">검색 결과가 없어요. 다른 키워드로 찾아보세요.</p>
-
-  <footer>
-    <p>책상과 주머니 · 스펙 대조 가젯 큐레이션</p>
-    <p class="f-disclosure">가격은 쿠팡 기준이며 변동될 수 있습니다. 구매 전 상품 페이지에서 최종 가격을 확인해 주세요.</p>
-  </footer>
 </div>
+
+<main>
+  <div class="listhead">
+    <div class="giant">스펙표<span class="en">SPEC SHEETS</span></div>
+    <p>한 제품에 한 장. 사진 아래 숫자가 이 시트의 핵심 스펙입니다.</p>
+  </div>
+  <div class="grid" id="list"></div>
+  <p class="empty" id="empty">검색 결과가 없어요. 다른 키워드로 찾아보세요.</p>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="rule" aria-hidden="true"></div>
+    <div class="fname">책상과 <span>주머니</span></div>
+    <p>가격은 쿠팡 기준이며 변동될 수 있습니다. 구매 전 상품 페이지에서 최종 가격을 확인해 주세요.</p>
+    <p>제품 이미지는 각 제조사 공식 제품 이미지를 사용했습니다. 공식 이미지를 구할 수 없는 일부 제품은 채널에서 제작한 표시 이미지로 대체했습니다.</p>
+    <p>책상과 주머니 · 스펙 대조 가젯 큐레이션</p>
+  </div>
+</footer>
 
 <script>
 var PRODUCTS = [
@@ -114,7 +211,7 @@ var PRODUCTS = [
   {n:19, cat:"smart", name:"XREAL Air 2 AR 글래스", price:"617,000원", hook:"130인치 가상화면, 무게는 72g", kw:"에어 AR글래스 엑스리얼 스마트안경", url:"https://link.coupang.com/a/ilyVCWnbaK"},
   {n:20, cat:"desk",  name:"UGREEN 넥소드 로봇 GaN 65W 충전기", price:"쿠팡에서 확인", hook:"표정 디스플레이 + 65W 3포트", kw:"로봇 충전기 유그린 GaN 넥소드", url:"https://link.coupang.com/a/ilyWEK60wS"}
 ];
-var CAT_LABEL = {desk:"데스크", edc:"EDC", smart:"방 스마트"};
+var CAT_LABEL = {desk:["DESK","데스크"], edc:["EDC","EDC"], smart:["SMART","방 스마트"]};
 
 var listEl = document.getElementById('list');
 var countEl = document.getElementById('count');
@@ -123,33 +220,42 @@ var currentCat = 'all';
 
 function pad(n){ return (n < 10 ? '0' : '') + n; }
 
+var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {rootMargin: '0px 0px -4% 0px'}) : null;
+
 function render(){
   var q = document.getElementById('q').value.trim().toLowerCase();
   var shown = 0;
   listEl.innerHTML = '';
-  PRODUCTS.forEach(function(p){
+  PRODUCTS.forEach(function(p, idx){
     if (currentCat !== 'all' && p.cat !== currentCat) return;
-    var hay = (pad(p.n) + ' ' + p.n + ' ' + p.name + ' ' + p.hook + ' ' + p.kw + ' ' + CAT_LABEL[p.cat]).toLowerCase();
+    var hay = (pad(p.n) + ' ' + p.n + ' ' + p.name + ' ' + p.hook + ' ' + p.kw + ' ' + CAT_LABEL[p.cat][1]).toLowerCase();
     if (q && hay.indexOf(q) === -1) return;
     shown++;
     var card = document.createElement('article');
     card.className = 'card';
     card.id = 'p' + pad(p.n);
     card.setAttribute('data-n', p.n);
+    card.style.transitionDelay = ((idx % 4) * 60) + 'ms';
     card.innerHTML =
-      '<div class="num">' + pad(p.n) + '</div>' +
+      '<div class="ph">' +
+        '<img src="images/' + pad(p.n) + '.jpg" alt="' + p.name + '" width="600" height="600" loading="lazy">' +
+        '<span class="num">' + pad(p.n) + '</span>' +
+      '</div>' +
       '<div class="body">' +
-        '<span class="cat">' + CAT_LABEL[p.cat] + '</span>' +
+        '<span class="cat"><span class="en">' + CAT_LABEL[p.cat][0] + '</span> · ' + CAT_LABEL[p.cat][1] + '</span>' +
         '<h2>' + p.name + '</h2>' +
         '<p class="hook">' + p.hook + '</p>' +
-        '<div class="meta">' +
+        '<div class="spec">' +
           '<span class="price">' + p.price + '<small>쿠팡 기준 · 변동 가능</small></span>' +
           '<a class="btn" href="' + p.url + '" target="_blank" rel="noopener sponsored">쿠팡에서 보기</a>' +
         '</div>' +
       '</div>';
     listEl.appendChild(card);
+    if (io) io.observe(card); else card.classList.add('in');
   });
-  countEl.textContent = '총 ' + shown + '개 상품';
+  countEl.innerHTML = '총 <b>' + shown + '</b>개 상품';
   emptyEl.style.display = shown ? 'none' : 'block';
 }
 
@@ -173,7 +279,7 @@ render();
   var el = document.getElementById('p' + pad(num));
   if (el){
     el.classList.add('highlight');
-    setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'center'}); }, 60);
+    setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'center'}); }, 80);
   }
 })();
 </script>
